@@ -7,9 +7,10 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 진입점. 포트폴리오 전체 마크업 |
-| `support.js` | 페이지 렌더 런타임. 필요 시 unpkg에서 React/Babel을 로드 |
+| `support.js` | 페이지 렌더 런타임. React는 `/vendor`에서 로드 |
 | `image-slot.js` | 이미지 슬롯 커스텀 엘리먼트 |
 | `.image-slots.state.json` | Design 섹션 이미지(webp, base64 내장) 데이터 |
+| `vendor/` | 자체 호스팅한 React / ReactDOM UMD 번들 |
 | `assets/hajin-cutout.png` | 히어로 일러스트 |
 | `vercel.json` | 정적 배포 설정 (빌드 없음, 루트 서빙) |
 
@@ -20,8 +21,10 @@
 
 ### 외부 런타임 의존성 (뷰어 브라우저 기준)
 
-- unpkg.com — React / ReactDOM / Babel (영상 임베드 렌더에 필요)
-- fonts.googleapis.com — 웹폰트
+React / ReactDOM은 저장소에 함께 배포되어(`/vendor`) 외부 CDN 없이 렌더됩니다.
+아래 항목은 실패해도 페이지는 정상 렌더되며, 해당 리소스만 대체/생략됩니다.
+
+- fonts.googleapis.com — 웹폰트 (실패 시 시스템 폰트로 대체)
 - img.youtube.com / youtube.com / player.vimeo.com — 영상 썸네일·임베드
 
 ## 로컬 미리보기
