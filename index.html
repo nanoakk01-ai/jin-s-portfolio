@@ -158,17 +158,17 @@
     <div style="max-width:1160px; margin:0 auto;">
       <div style="font-family:'Space Mono',monospace; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#D9622B; margin-bottom:8px;">(01) — About me</div>
 
-      <div style="display:grid; grid-template-columns:1.25fr .9fr; gap:clamp(36px,6vw,84px); align-items:center;">
+      <div style="display:flex; flex-wrap:wrap; gap:clamp(36px,6vw,84px); align-items:center;">
         <!-- text -->
-        <div>
+        <div style="flex:1 1 380px; min-width:0;">
           <h2 style="font-family:'Space Grotesk','IBM Plex Sans KR',sans-serif; font-weight:700; font-size:clamp(40px,6vw,84px); line-height:1.02; margin:0 0 28px;">Hello,<br>안녕하세요 <span style="font-style:italic; color:#D9622B;">하진</span>입니다 <svg width="34" height="34" viewBox="0 0 24 24" style="vertical-align:baseline;"><path d="M12 0c.7 6.4 4.9 11.3 12 12-7.1.7-11.3 5.6-12 12-.7-6.4-4.9-11.3-12-12 7.1-.7 11.3-5.6 12-12Z" fill="#E9A719"/></svg></h2>
           <p style="font-size:clamp(15px,1.6vw,17px); line-height:1.85; color:#3a392f; max-width:46ch; margin:0 0 18px;">메시지를 효과적으로 전달하는 <strong style="color:#2B3B2E;">기획·촬영</strong>, 영상의 리듬을 살리는 <strong style="color:#2B3B2E;">편집</strong>, 그리고 <strong style="color:#2B3B2E;">인포그래픽·OAP</strong> <strong style="color:#2B3B2E;">모션그래픽</strong>으로 영상에 생명력을 불어넣습니다.</p>
           <p style="font-size:clamp(15px,1.6vw,17px); line-height:1.85; color:#3a392f; max-width:46ch; margin:0;">탄탄한 기획 위에 화려한 모션과 정교한 디자인을 얹어, 대중의 마음을 움직이는 콘텐츠를 만듭니다.</p>
         </div>
         <!-- portrait (illustrated character) -->
-        <div style="position:relative; justify-self:center;">
-          <div style="position:absolute; left:50%; top:46%; width:300px; height:300px; max-width:78vw; transform:translate(-50%,-50%); background:#F6EFDF; border:3px solid #2B3B2E; border-radius:50%;"></div>
-          <div style="position:relative; transform:none; width:clamp(220px,26vw,300px);">
+        <div style="position:relative; flex:0 1 300px; width:300px; max-width:100%; margin:0 auto; display:flex; justify-content:center;">
+          <div style="position:absolute; left:50%; top:46%; width:300px; height:300px; max-width:100%; transform:translate(-50%,-50%); background:#F6EFDF; border:3px solid #2B3B2E; border-radius:50%;"></div>
+          <div style="position:relative; transform:none; width:clamp(220px,26vw,300px); max-width:100%;">
             <img src="assets/hajin-cutout.png" alt="이하진 — Video Designer" style="display:block; width:104%; margin:0 -2% -2%; height:auto;">
             <div style="position:absolute; bottom:-14px; left:-18px; background:#E9A719; color:#1A1714; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; padding:8px 14px; border-radius:999px; transform:rotate(-4deg); box-shadow:0 4px 14px rgba(0,0,0,.12);">SEOUL, KR</div>
           </div>
@@ -348,7 +348,7 @@
         <h3 style="font-family:'Space Grotesk','IBM Plex Sans KR',sans-serif; font-weight:700; font-size:clamp(32px,4.5vw,56px); line-height:1; margin:0;">디자인 <span style="font-style:italic;">Design</span></h3>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:clamp(16px,2.4vw,28px);">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:clamp(16px,2.4vw,28px);">
         <sc-for list="{{ designItems }}" as="item" hint-placeholder-count="6">
           <div>
             <div style="position:relative;">
@@ -496,13 +496,13 @@ class Component extends DCLogic {
             style: { maxWidth: "100%", maxHeight: "88vh", width: "auto", height: "auto", display: "block", borderRadius: "8px", boxShadow: "0 30px 90px rgba(0,0,0,.55)" }
           })
         : null,
-      closeLightbox: this.closeLightbox,
-      stopClick: this.stopClick,
       videoOpen: this.state.videoOpen,
       videoPlayer: this.videoPlayerEl(),
       openVideo: this.openVideo,
       closeVideo: this.closeVideo,
-      stop: this.stop
+      stop: this.stop,
+      closeLightbox: this.closeLightbox,
+      stopClick: this.stopClick
     };
   }
 }
